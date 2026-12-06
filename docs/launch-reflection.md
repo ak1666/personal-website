@@ -1,0 +1,20 @@
+# Task #08 — Launch Notes & Reflection
+
+## Deployment Summary
+- **Hosting Platform**: InfinityFree (free hosting & free subdomain, HTTPS enabled via Control Panel + `.htaccess`)
+- **Repository**: Local Git repository (`main`) prepared for GitHub (`https://github.com/ak1666/...`)
+- **Known Hosting Limitations**: InfinityFree free tier imposes shared PHP/Apache limits, no Node.js runtime, and occasional edge proxy/IP restrictions; therefore the site is engineered as a zero-dependency static bundle (`72.29 KB` total) using client-side Telegram/clipboard contact handoff.
+
+---
+
+## Engineering Reflection (From First Prompt to Launch)
+
+When I began TSIS #01, it was tempting to jump straight into generating HTML and CSS with an AI assistant. Instead, following a traceable software engineering process forced me to treat the personal website as a real engineering deliverable rather than a one-shot prompt. Before generating any application code, I established the requirements baseline (`FR-01` through `FR-10`, `NFR-01` through `NFR-07`, eight user stories with Given/When/Then acceptance criteria), classified every piece of personal data to prevent oversharing, and designed the architecture and Mermaid UML models around a restrained chronological layout inspired by `karpathy.ai`.
+
+That upfront context engineering shaped the first usable output (`f5f533e`). Instead of producing bloated boilerplate or placeholder text, the initial implementation separated markup (`index.html`), design tokens (`styles.css`), trilingual copy (`i18n-data.js`), and controller logic (`main.js`). However, inspecting the first version exposed clear gaps between "looks done on desktop" and production quality. A screenshot at `375px` width showed the Kazakh brand name crowding the header controls and clipping the layout, and an independent agentic code review surfaced deeper engineering flaws: `.reveal` animations hid sections at zero opacity if JavaScript failed, `404.html` relied on an inline script incompatible with strict Content Security Policy, the contact form lacked strict length bounds and `aria-invalid` attributes, and the Telegram action opened a generic share dialog instead of a direct chat draft.
+
+Addressing those findings in Iteration 2 (`bd92ee4`) substantially hardened the site. I extracted `init.js` to apply the theme before first paint and gate reveal animations progressively, moved `404.html` logic into `error404.js` backed by `i18n-data.js`, tightened CSP to `style-src 'self'`, added keyboard `Escape` dismissal and `aria-current="location"` tracking, and implemented scroll-position preservation during language switching. Importantly, the agentic review was not accepted blindly: I corrected the reviewer's unconditional root-relative `404.html` path proposal so local `file://` previews remain functional alongside nested HTTP routes, and I rejected an `X-Forwarded-Proto` rewrite condition that could weaken HTTPS enforcement through spoofable headers.
+
+Automated verification then proved its value immediately. Running a headless Chrome DOM suite across `1440px`, `768px`, `375px`, and `320px` viewports caught one final defect: Russian navigation labels overflowed `768px` tablet screens (`936px` vs `753px`). Expanding the collapsible drawer breakpoint to `900px` (`0da501a`) eliminated overflow across all four viewports and confirmed all 76 `data-i18n` keys, Kazakh Cyrillic characters (`Сарқыт Әкежан Бейсенғазыұлы`), form bounds, and `404.html` checks pass.
+
+Two honest limitations remain at pre-launch: the site currently uses a custom geometric monogram SVG until I add a personal portrait photograph (`assets/profile.jpg`), and final live HTTPS verification plus peer testing on the public InfinityFree subdomain must be executed immediately after uploading `site/` to `htdocs/`. For the next iteration, I plan to add my portrait photo, publish live deployment links for my *Ticket Booking System* repository, and extend `i18n-data.js` with a fourth Japanese (`ja`) locale as my language studies progress.
