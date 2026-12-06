@@ -1,0 +1,24 @@
+Software Engineering — TSIS #01: Vibe-Coded Personal Website
+Student: Sarkyt Akezhan Beisengazyuly (KBTU, Information Systems, 3rd Year)
+Date: December 06, 2026
+
+Public HTTPS URL:
+  https://<REPLACE_WITH_YOUR_INFINITYFREE_SUBDOMAIN>.freedev.app/
+  (Upload all files inside the `site/` folder directly into InfinityFree `htdocs/` and enable Free SSL.)
+
+Source Repository Link (GitHub):
+  https://github.com/ak1666/<REPLACE_WITH_REPO_NAME>
+
+Final Commit Identifier (Pre-Demo Tag `v1.0-tsis01`):
+  5a6dd67108ab8f8a85e9a74aba8d24649e458d5d (see `git rev-parse HEAD` after committing 04_Demo.txt)
+
+Authentication / Test Credentials:
+  Not required. All published content is intentionally public-safe; no private areas or login pages are used.
+
+Vibe-Coding Platform & Tools Used:
+  Google Antigravity IDE (Gemini 4 Hydrogen + independent research subagent)
+
+Known Limitations:
+  1. Uses a custom geometric monogram SVG (`site/assets/avatar.svg`) until an optional portrait photograph (`site/assets/profile.jpg`) is added.
+  2. Contact form prepares a validated client-side message draft and opens Telegram (`@akezhansarkyt`) or copies text to clipboard rather than sending server-side SMTP email (to work reliably on InfinityFree free static hosting without exposing email credentials).
+  3. Live HTTPS hosted check (TC-15) and classmate manual user test must be completed immediately after uploading `site/` to InfinityFree.
