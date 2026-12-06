@@ -2,7 +2,7 @@
 
 ## Deployment Summary
 - **Hosting Platform**: InfinityFree (free hosting & free subdomain, HTTPS enabled via Control Panel + `.htaccess`)
-- **Repository**: Local Git repository (`main`) prepared for GitHub (`https://github.com/ak1666/...`)
+- **Repository**: Local Git repository (`main`) pushed to GitHub (`https://github.com/ak1666/personal-website`)
 - **Known Hosting Limitations**: InfinityFree free tier imposes shared PHP/Apache limits, no Node.js runtime, and occasional edge proxy/IP restrictions; therefore the site is engineered as a zero-dependency static bundle (`72.29 KB` total) using client-side Telegram/clipboard contact handoff.
 
 ---
