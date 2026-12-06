@@ -9,9 +9,11 @@ ErrorDocument 404 /404.html
 # Prevent directory listing
 Options -Indexes
 
-# Basic security headers
+# Security headers (applied across 2xx, 4xx, and 5xx responses)
 <IfModule mod_headers.c>
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "SAMEORIGIN"
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self' https://t.me; frame-ancestors 'self';"
 </IfModule>

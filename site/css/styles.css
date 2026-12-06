@@ -101,6 +101,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
@@ -266,11 +267,17 @@ a:hover {
   object-fit: cover;
 }
 
+.hero-text {
+  min-width: 0;
+  width: 100%;
+}
+
 .hero-text h1 {
   margin: 0 0 6px;
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
 
 .hero-tagline {
@@ -657,14 +664,14 @@ a:hover {
   color: var(--text-muted);
 }
 
-/* Subtle Reveal Animation */
-.reveal {
+/* Subtle Reveal Animation (progressive enhancement only when html.js is set) */
+html.js .reveal {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.reveal.visible {
+html.js .reveal.visible {
   opacity: 1;
   transform: none;
 }
@@ -673,7 +680,7 @@ a:hover {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  html.js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
@@ -695,6 +702,25 @@ a:hover {
 }
 
 @media (max-width: 720px) {
+  .header-inner {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .lang-btn {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pill-link {
+    min-height: 44px;
+  }
+
   .menu-toggle {
     display: inline-flex;
   }
@@ -720,6 +746,9 @@ a:hover {
   .nav-link {
     width: 100%;
     padding: 10px 4px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 
   .hero-profile {
@@ -750,5 +779,19 @@ a:hover {
 
   .project-header {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand-name {
+    display: none;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .lang-btn {
+    padding: 8px 8px;
   }
 }

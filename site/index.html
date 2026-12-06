@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'self' https://t.me;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self' https://t.me;">
   <title>Akezhan Sarkyt — Personal Website</title>
   <meta name="description" content="Personal website of Sarkyt Akezhan Beisengazyuly — KBTU Information Systems student, backend developer, and aspiring CS2 pro player.">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/init.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to main content</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="#intro" class="brand" aria-label="Home">
+      <a href="#intro" class="brand" data-i18n-aria="homeAria" aria-label="Home">
         <span class="brand-mark" aria-hidden="true">AS</span>
         <span class="brand-name" data-i18n="brandName">Akezhan Sarkyt</span>
       </a>
 
-      <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
+      <nav id="primary-nav" class="primary-nav" data-i18n-aria="primaryNavAria" aria-label="Primary Navigation">
         <a href="#intro" class="nav-link" data-i18n="navIntro">Intro</a>
         <a href="#timeline" class="nav-link" data-i18n="navTimeline">Timeline</a>
         <a href="#subjects" class="nav-link" data-i18n="navSubjects">Subjects</a>
@@ -98,7 +99,7 @@
           <div class="timeline-body">
             <h3 data-i18n="tl1Title">3rd Year @ KBTU, Ticket Booking &amp; National CS2 Podium</h3>
             <p data-i18n="tl1Desc">
-              Advancing through 3rd-year coursework in Information Systems at KBTU while shipping the full-stack Ticket Booking System (Spring Boot + React). Named Best Player of KBTU in CS2, placed 2nd among all universities in Kazakhstan, and began studying Japanese alongside Kazakh, Russian, and English.
+              Advancing through 3rd-year coursework in Information Systems at KBTU while building the full-stack Ticket Booking System (Spring Boot + React). Named Best Player of KBTU in CS2, placed 2nd among all universities in Kazakhstan, and began studying Japanese alongside Kazakh, Russian, and English.
             </p>
           </div>
         </article>
@@ -111,7 +112,7 @@
           <div class="timeline-body">
             <h3 data-i18n="tl2Title">Kazakh-British Technical University (KBTU) — Information Systems</h3>
             <p data-i18n="tl2Desc">
-              Enrolled in the Bachelor's program in Information Systems in Almaty. Built core engineering foundations across operating systems security, Java Spring backend services, relational databases, and Huawei AI fundamentals.
+              Enrolled in the Bachelor's program in Information Systems in Almaty. Built engineering foundations across operating systems security, Java Spring backend services, relational databases, and Huawei AI fundamentals.
             </p>
           </div>
         </article>
@@ -124,7 +125,7 @@
           <div class="timeline-body">
             <h3 data-i18n="tl3Title">#141 General Secondary School, Almaty</h3>
             <p data-i18n="tl3Desc">
-              Completed high school education at #141 General Secondary School in Almaty, building strong mathematical, analytical, and teamwork habits before entering KBTU.
+              Completed secondary education at #141 General Secondary School in Almaty, building strong mathematical, analytical, and teamwork habits before entering KBTU.
             </p>
           </div>
         </article>
@@ -170,7 +171,7 @@
         <p data-i18n="projDesc">
           A full-stack ticket reservation platform for cinema screenings, concerts, and Kazakhstan Premier League (KPL) football matches. Implements seat locking with timed holds, JWT authentication, email verification codes, favourites, verified buyer reviews, Luhn payment card validation, and 83 automated backend tests.
         </p>
-        <ul class="tech-list" aria-label="Technology Stack">
+        <ul class="tech-list" data-i18n-aria="techStackAria" aria-label="Technology Stack">
           <li>Java 25</li>
           <li>Spring Boot 3.3.5</li>
           <li>Spring Security + JWT</li>
@@ -193,7 +194,7 @@
           <ul class="bullet-list">
             <li data-i18n="achItem1">Best Player of KBTU in Counter-Strike 2</li>
             <li data-i18n="achItem2">2nd Place among all universities in Kazakhstan</li>
-            <li data-i18n="achItem3">Active competitor in collegiate and regional CS2 tournaments</li>
+            <li data-i18n="achItem3">Active competitor in university and regional CS2 tournaments</li>
           </ul>
         </article>
 
@@ -234,7 +235,7 @@
           </div>
         </div>
 
-        <form id="contact-form" class="card contact-form" novalidate>
+        <form id="contact-form" class="card contact-form" method="post" action="https://t.me/akezhansarkyt" novalidate>
           <h3 data-i18n="formTitle">Quick Message Composer</h3>
           <div class="field">
             <label for="visitor-name" data-i18n="formNameLabel">Your Name</label>
