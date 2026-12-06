@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor Visitor
+    participant UI as index.html (DOM)
+    participant JS as main.js
+    participant Locales as i18n-data.js
+    participant Storage as localStorage
+    participant TG as Telegram (t.me)
+
+    Visitor->>UI: Clicks language button (ҚАЗ / РУС / ENG)
+    UI->>JS: Triggers click event (data-lang)
+    JS->>Locales: Reads dictionary for chosen locale
+    Locales-->>JS: Returns translated strings & metadata
+    JS->>UI: Updates [data-i18n], [data-i18n-alt], <html lang>
+    JS->>Storage: Saves "site_lang" preference
+    Visitor->>UI: Fills Contact Form & clicks Submit
+    UI->>JS: Validates name & message length
+    JS->>TG: Opens https://t.me/akezhansarkyt?text=...
