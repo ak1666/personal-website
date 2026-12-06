@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Akezhan Sarkyt</title>
+  <meta name="description" content="Requested page could not be found.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="error-page">
+    <div class="error-card">
+      <p class="error-code">404</p>
+      <h1 id="err-title">Page Not Found</h1>
+      <p id="err-desc" class="muted">The page you requested does not exist or may have moved.</p>
+      <div class="error-langs" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-err-lang="kk">ҚАЗ</button>
+        <button type="button" class="lang-btn" data-err-lang="ru">РУС</button>
+        <button type="button" class="lang-btn active" data-err-lang="en">ENG</button>
+      </div>
+      <a id="err-home" href="index.html" class="btn btn-primary">Back to Home</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      const COPY = {
+        kk: {
+          title: "Бет табылмады",
+          desc: "Сұралған бет жоқ немесе басқа мекенжайға көшірілген.",
+          home: "Басты бетке оралу",
+          docTitle: "404 — Бет табылмады | Сарқыт Әкежан"
+        },
+        ru: {
+          title: "Страница не найдена",
+          desc: "Запрошенная страница не существует или была перемещена.",
+          home: "Вернуться на главную",
+          docTitle: "404 — Страница не найдена | Саркыт Акежан"
+        },
+        en: {
+          title: "Page Not Found",
+          desc: "The page you requested does not exist or may have moved.",
+          home: "Back to Home",
+          docTitle: "404 — Page Not Found | Akezhan Sarkyt"
+        }
+      };
+
+      function applyErrLang(lang) {
+        const c = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+        document.title = c.docTitle;
+        document.getElementById("err-title").textContent = c.title;
+        document.getElementById("err-desc").textContent = c.desc;
+        const homeLink = document.getElementById("err-home");
+        homeLink.textContent = c.home;
+        homeLink.href = "index.html?lang=" + encodeURIComponent(lang);
+        document.querySelectorAll("[data-err-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.errLang === lang);
+        });
+      }
+
+      let initial = "en";
+      try {
+        const saved = localStorage.getItem("site_lang");
+        if (saved && COPY[saved]) initial = saved;
+        const savedTheme = localStorage.getItem("site_theme");
+        if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (_) {}
+      applyErrLang(initial);
+
+      document.querySelectorAll("[data-err-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyErrLang(btn.dataset.errLang);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
