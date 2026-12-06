@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph Browser["Client Browser (Desktop & Mobile)"]
+        HTML["index.html (Semantic Landmarks + ARIA)"]
+        CSS["styles.css (Tokens, Timeline Grid, Themes)"]
+        MAIN["main.js (Controller: i18n, Theme, Nav, Form)"]
+        I18N["i18n-data.js (KK / RU / EN Dictionaries)"]
+        LS[("localStorage (site_lang, site_theme)")]
+        ASSETS["assets/avatar.svg (Inline SVG Icons)"]
+    end
+
+    subgraph Hosting["InfinityFree Static Hosting (HTTPS)"]
+        HTACCESS[".htaccess (HTTPS Redirect, Headers, 404)"]
+        ERR404["404.html (Graceful Fallback)"]
+    end
+
+    subgraph External["Safe Public Links"]
+        TG["Telegram (@akezhansarkyt)"]
+        GH["GitHub (ak1666)"]
+    end
+
+    HTML --> CSS
+    HTML --> MAIN
+    HTML --> ASSETS
+    MAIN --> I18N
+    MAIN <--> LS
+    MAIN -.->|"Encoded draft handoff"| TG
+    HTML -.->|"rel=noopener noreferrer"| GH
+    HTACCESS --> HTML
+    HTACCESS --> ERR404

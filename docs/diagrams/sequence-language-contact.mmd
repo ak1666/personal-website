@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor Visitor
+    participant Header as Header / LanguageBar
+    participant App as main.js (State & DOM)
+    participant Store as i18n-data.js + localStorage
+    participant Contact as ContactForm
+
+    Visitor->>Header: Clicks language button ("ҚАЗ" / "РУС" / "ENG")
+    Header->>App: setLanguage(langCode)
+    App->>Store: Lookup LOCALES[langCode] & persist key "site_lang"
+    Store-->>App: Localized dictionary & page metadata
+    App->>App: Update [data-i18n], <html lang>, <title>, meta description
+    App->>App: Update URL (?lang=langCode) via history.replaceState
+    App-->>Visitor: Re-rendered page in-place (scroll position preserved)
+
+    Visitor->>Contact: Fills Name + Message and clicks Submit
+    Contact->>App: validateContactForm()
+    alt Invalid or empty input
+        App-->>Visitor: Display localized error in aria-live region
+    else Valid input
+        App->>App: Build safe text draft (textContent / encodeURIComponent)
+        App-->>Visitor: Show Telegram handoff link & copy confirmation
+    end
